@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universos — Multiverso DB</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">MULTIVERSO</span>
+      </div>
+      <button class="btn-open-modal" id="btnOpenModal">
+        <span class="btn-plus">+</span> Nuevo Universo
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-label">Base de datos del</p>
+      <h1 class="hero-title">Multiverso</h1>
+      <p class="hero-sub">Explora, crea y gestiona universos ficticios desde un solo lugar.</p>
+    </div>
+    <div class="star star-1"></div>
+    <div class="star star-2"></div>
+    <div class="star star-3"></div>
+    <div class="star star-4"></div>
+  </section>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <p class="count-label">Universos cargados: <span id="universoCount">0</span></p>
+      <button class="btn-refresh" id="btnRefresh" title="Recargar">↻ Recargar</button>
+    </div>
+  </div>
+
+  <!-- GRID DE CARDS -->
+  <main class="main-grid" id="gridContainer">
+    <!-- Cards inyectadas por JS -->
+    <div class="skeleton-wrap" id="skeletonWrap">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </main>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state hidden" id="emptyState">
+    <span class="empty-icon">🌌</span>
+    <p class="empty-title">Ningún universo encontrado</p>
+    <p class="empty-sub">Crea el primero haciendo clic en "Nuevo Universo".</p>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div class="error-state hidden" id="errorState">
+    <span class="error-icon">⚠️</span>
+    <p class="error-title">Error al conectar con la API</p>
+    <p class="error-sub" id="errorMsg">Verificá que el servidor esté corriendo en <code>localhost:3000</code>.</p>
+  </div>
+
+  <!-- MODAL CREAR UNIVERSO -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="btnCloseModal" aria-label="Cerrar">✕</button>
+      <h2 class="modal-title" id="modalTitle">Crear Universo</h2>
+
+      <div class="form-group">
+        <label for="inputNombre">Nombre</label>
+        <input type="text" id="inputNombre" placeholder="Ej: Marvel" />
+      </div>
+      <div class="form-group">
+        <label for="inputImagen">URL de Imagen</label>
+        <input type="url" id="inputImagen" placeholder="https://..." />
+        <div class="img-preview-wrap">
+          <img id="imgPreview" src="" alt="Vista previa" class="hidden" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="inputGenero">Género</label>
+        <input type="text" id="inputGenero" placeholder="Ej: Superhéroes" />
+      </div>
+      <div class="form-group">
+        <label for="inputDescripcion">Descripción</label>
+        <textarea id="inputDescripcion" rows="3" placeholder="Describe el universo..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-cancel" id="btnCancel">Cancelar</button>
+        <button class="btn-submit" id="btnSubmit">
+          <span id="btnSubmitLabel">Crear Universo</span>
+          <span class="spinner hidden" id="spinner"></span>
+        </button>
+      </div>
+      <p class="form-feedback hidden" id="formFeedback"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
